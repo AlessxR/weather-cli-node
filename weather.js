@@ -2,7 +2,12 @@
 
 import { getArgs } from "./helpers/args.js";
 import { getWeather, getIcon } from "./services/api.service.js";
-import { printError, printHelp, printSuccess } from "./services/log.service.js";
+import {
+    printError,
+    printHelp,
+    printSuccess,
+    printWeather,
+} from "./services/log.service.js";
 import {
     saveKeyValue,
     getKeyValue,
@@ -11,7 +16,7 @@ import {
 
 const saveToken = async (token) => {
     if (!token.length) {
-        printError("Токен не передан!");
+        printError("API token was not provided.");
         return;
     }
     try {
@@ -24,7 +29,7 @@ const saveToken = async (token) => {
 
 const saveCity = async (city) => {
     if (!city.length) {
-        printError("Город не передан!");
+        printError("City was not provided.");
         return;
     }
     try {
@@ -39,14 +44,16 @@ const getForecast = async () => {
     try {
         const city =
             process.env.CITY ?? (await getKeyValue(TOKEN_DICTIONARY.city));
+        if (!city) {
+            throw new Error("City is not set. Set it with -s [CITY].");
+        }
         const weather = await getWeather(city);
         printWeather(weather, getIcon(weather.weather[0].icon));
     } catch (e) {
-        if (e?.response?.status == 404) {
-            printError("Неверно укаан город");
-        }
-        if (e?.response?.status == 401) {
-            printError("Неверно указан токен");
+        if (e?.response?.status === 404) {
+            printError("City not found. Check the city name and try again.");
+        } else if (e?.response?.status === 401) {
+            printError("Invalid API key. Check your API key and try again.");
         } else {
             printError(e.message);
         }

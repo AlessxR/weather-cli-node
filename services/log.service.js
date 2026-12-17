@@ -12,11 +12,11 @@ const printSuccess = (message) => {
 const printHelp = () => {
     console.log(
         dedent(`
-            ${chalk.bgCyan("HELP")}
-            Без параметров - вывод погоды
-            -s [CITY] для установки города
-            -h для вывода помощи
-            -t [API_KEY] - для сохранения токена 
+            ${chalk.bgCyan("WEATHER CLI")}
+            Run without options to show the weather
+            -s [CITY]    Set the city
+            -h           Show this help
+            -t [API_KEY] Save the API key
         `),
     );
 };
@@ -24,13 +24,13 @@ const printHelp = () => {
 const printWeather = (res, icon) => {
     console.log(
         dedent(`
-            ${chalk.bgYellow("  WEATHER  ")} Погода в городе ${res.name}
+            ${chalk.bgYellow("  WEATHER  ")} Weather in ${res.name}
             ${icon} ${res.weather[0].description}
-            Температура: ${res.main.temp} (ощущается как ${res.main.feels_like})    
-            Влажность: ${res.main.humidity}
-            Скорость ветра: ${res.wind.speed}
+            Temperature: ${res.main.temp}°C (feels like ${res.main.feels_like}°C)
+            Humidity: ${res.main.humidity}%
+            Wind speed: ${res.wind.speed} m/s
         `),
     );
 };
 
-export { printError, printSuccess, printHelp };
+export { printError, printSuccess, printHelp, printWeather };
